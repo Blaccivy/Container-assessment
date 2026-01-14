@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: muchtodo-ingress
+  namespace: muchtodo
+  annotations:
+    kubernetes.io/ingress.class: "nginx"  # use the ingress controller name
+spec:
+  rules:
+    - host: nip.io
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: muchtodo-service
+                port:
+                  number: 80

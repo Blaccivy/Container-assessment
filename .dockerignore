@@ -1,0 +1,6 @@
+.git
+*.md
+Dockerfile*
+*.log
+node_modules
+tmp
